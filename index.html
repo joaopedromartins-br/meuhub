@@ -50,7 +50,7 @@ const q=$("busca").value.toLowerCase();
 const meus=[...arqs].sort((a,b)=>$("ordem").value=="nome"?a.nome.localeCompare(b.nome):b.data-a.data);
 let h="";
 if(filtro!="proj")h+=meus.filter(a=>a.nome.toLowerCase().includes(q)).map(a=>`<div class="item"><span>📦</span><div>${esc(a.nome)}<small>${new Date(a.data).toLocaleString("pt-BR")} · ${tam(a.blob.size)}</small></div><button class="b" data-baixar="${a.id}">⬇ Baixar</button><button data-apagar="${a.id}" aria-label="Apagar">🗑</button></div>`).join("");
-if(filtro!="arq")h+=projetos.filter(p=>["JARVIS-Tony-Stark.zip"].includes(p[2])).filter(p=>(p[0]+p[1]).toLowerCase().includes(q)).map(p=>`<div class="item"><span>🤖</span><div>${p[0]}<small>${p[1]} · pasta downloads</small></div><a class="b" href="downloads/${p[2]}" download>⬇ Baixar</a></div>`).join("");
+if(filtro!="arq")h+=projetos.filter(p=>["JARVIS-Tony-Stark.zip","NEXO_AI.zip"].includes(p[2])).filter(p=>(p[0]+p[1]).toLowerCase().includes(q)).map(p=>`<div class="item"><span>🤖</span><div>${p[0]}<small>${p[1]} · pasta downloads</small></div><a class="b" href="downloads/${p[2]}" download>⬇ Baixar</a></div>`).join("");
 $("lista").innerHTML=h||"<p>Nada aqui ainda. Envie um arquivo.</p>";
 }
 function enviar(fs){for(const f of fs){const a={nome:f.name,data:Date.now(),blob:f};
